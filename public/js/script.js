@@ -608,6 +608,107 @@ function renderProducts(items) {
     }).join('');
 }
 
+/** Renderiza el dashboard de productos si la página lo solicita */
+async function loadDashboard() {
+    const summary = document.getElementById('dashboard-summary');
+    if (!summary) return;
+
+    try {
+        const products = await getMergedProducts();
+        renderDashboardStats(products);
+        renderDashboardTable(products);
+    } catch (err) {
+        console.error('Error cargando dashboard:', err);
+        summary.innerHTML = '<p class="text-muted">No se pudo cargar la información del dashboard.</p>';
+    }
+}
+
+function renderDashboardStats(products) {
+    const summary = document.getElementById('dashboard-summary');
+    if (!summary) return;
+
+    const total = products.length;
+    const active = products.filter(p => p.activo !== false).length;
+    const inactive = products.filter(p => p.activo === false).length;
+    const categories = new Set(products.map(p => (p.categoria || 'Sin categoría').trim())).size;
+    const totalValue = products.reduce((sum, prod) => sum + Number(prod.precio || 0), 0);
+
+    summary.innerHTML = `
+        <div class="row g-3">
+            <div class="col-12 col-md-3">
+                <article class="card shadow-sm p-3 h-100">
+                    <h3 class="h6 text-uppercase text-secondary">Productos totales</h3>
+                    <p class="display-6 mb-0">${total}</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-3">
+                <article class="card shadow-sm p-3 h-100">
+                    <h3 class="h6 text-uppercase text-secondary">Activos</h3>
+                    <p class="display-6 mb-0">${active}</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-3">
+                <article class="card shadow-sm p-3 h-100">
+                    <h3 class="h6 text-uppercase text-secondary">Inactivos</h3>
+                    <p class="display-6 mb-0">${inactive}</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-3">
+                <article class="card shadow-sm p-3 h-100">
+                    <h3 class="h6 text-uppercase text-secondary">Categorías</h3>
+                    <p class="display-6 mb-0">${categories}</p>
+                </article>
+            </div>
+        </div>
+        <div class="row g-3 mt-3">
+            <div class="col-12 col-md-6">
+                <article class="card bg-light p-3 h-100">
+                    <h3 class="h6 text-uppercase text-secondary">Valor total de inventario</h3>
+                    <p class="display-6 mb-0">S/.${Number(totalValue).toLocaleString()}</p>
+                </article>
+            </div>
+        </div>
+    `;
+}
+
+function renderDashboardTable(products) {
+    const container = document.getElementById('dashboard-products');
+    if (!container) return;
+
+    if (!products || products.length === 0) {
+        container.innerHTML = '<p class="text-muted">No hay productos para mostrar.</p>';
+        return;
+    }
+
+    const rows = products.map(p => {
+        const precio = Number(p.precio || 0).toLocaleString();
+        return `
+            <tr>
+                <td>${escapeHTML(p.nombre)}</td>
+                <td>S/.${precio}</td>
+                <td>${escapeHTML(p.categoria || 'Sin categoría')}</td>
+                <td>${p.activo === false ? '<span class="badge bg-secondary">Inactivo</span>' : '<span class="badge bg-success">Activo</span>'}</td>
+            </tr>
+        `;
+    }).join('');
+
+    container.innerHTML = `
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Categoría</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        </div>
+    `;
+}
+
 /** Inicializa el botón admin que abre el modal de gestión */
 function initAdminBtn() {
     const btn = document.getElementById('adminBtn');
@@ -894,6 +995,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initUserBtn();
     initAdminBtn();
     fetchProducts();
+    loadDashboard();
 
     // Adjunta validación a todos los formularios del sitio
     attachFormValidation('formContacto');   // avanzado.html

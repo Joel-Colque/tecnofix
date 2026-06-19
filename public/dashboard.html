@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard administrativo de TecnoFix">
+    <title>TecnoFix Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        window.DEFAULT_PRODUCTS = [
+            {
+                "id": 1,
+                "nombre": "iPhone 14 Pro",
+                "descripcion": "Smartphone Apple, 128GB, color negro",
+                "precio": 3899,
+                "categoria": "Smartphones",
+                "imagen": "img/Celulares.webp",
+                "url": "celulares.html",
+                "activo": true
+            },
+            {
+                "id": 2,
+                "nombre": "Laptop Gamer XYZ",
+                "descripcion": "Laptop con GPU dedicada, 16GB RAM",
+                "precio": 4599,
+                "categoria": "Laptops",
+                "imagen": "img/Laptops.webp",
+                "url": "laptops.html",
+                "activo": true
+            }
+        ];
+    </script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-tecnofix sticky-top" aria-label="Navegación principal">
+    <div class="container-fluid px-3">
+        <a class="navbar-brand fw-bold fs-4" href="index.html" aria-label="TecnoFix — Inicio">
+            <i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>TecnoFix
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menú de navegación">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="dashboard.html">
+                        <i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-house-door me-1" aria-hidden="true"></i>Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="avanzado.html">
+                        <i class="bi bi-tools me-1" aria-hidden="true"></i>Reparaciones
+                    </a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                <button class="btn btn-outline-light btn-sm user-btn" aria-label="Iniciar sesión">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                </button>
+                <button class="btn btn-outline-success btn-sm admin-btn" id="adminBtn" aria-label="Administrar productos">
+                    <i class="bi bi-tools" aria-hidden="true"></i>
+                </button>
+                <button class="btn btn-outline-warning btn-sm cart-btn" onclick="toggleCart()" aria-label="Ver carrito de compras">
+                    <i class="bi bi-cart3" aria-hidden="true"></i>
+                    <span class="badge bg-danger ms-1" id="cart-count" aria-live="polite">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+<main class="container-fluid px-3 px-md-4 py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-4">
+        <div>
+            <h1 class="display-6 fw-bold">Dashboard</h1>
+            <p class="text-muted mb-0">Resumen de productos y estado del inventario.</p>
+        </div>
+        <a href="index.html" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left me-2"></i>Volver al inicio
+        </a>
+    </div>
+    <section id="dashboard-summary" class="mb-4"></section>
+    <section>
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h2 class="h6 mb-0">Productos en el inventario</h2>
+            </div>
+            <div class="card-body p-0">
+                <div id="dashboard-products" class="p-3"></div>
+            </div>
+        </div>
+    </section>
+</main>
+<aside id="cart-panel" role="complementary" aria-label="Panel del carrito de compras" aria-hidden="true">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">
+            <i class="bi bi-cart3 me-2" aria-hidden="true"></i>Carrito
+        </h2>
+        <button class="btn btn-sm btn-outline-secondary" onclick="toggleCart()" aria-label="Cerrar carrito">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div id="cart-items" role="list" aria-live="polite" aria-label="Artículos en el carrito"></div>
+</aside>
+<div id="toast-container" aria-live="polite" aria-atomic="true" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
