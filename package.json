@@ -1,0 +1,23 @@
+{
+  "name": "tecnofix",
+  "version": "1.0.0",
+  "description": "Aplicación web para emprendedores — TecnoFix",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "tecnologia",
+    "express"
+  ],
+  "author": "Los Chabales S.A.",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

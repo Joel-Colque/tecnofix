@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TecnoFix — Periféricos gaming y de oficina: auriculares, teclados y mouse de las mejores marcas.">
+
+    <title>TecnoFix - Periféricos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="perifericos">
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-tecnofix sticky-top" aria-label="Navegación principal">
+    <div class="container-fluid px-3">
+        <a class="navbar-brand fw-bold fs-4" href="index.html" aria-label="TecnoFix — Inicio">
+            <i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>TecnoFix
+        </a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="perifericos.html">Periféricos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#servicios">Reparaciones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#contacto-form">Contacto</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-transparent border-secondary">
+                        <i class="bi bi-search text-white" aria-hidden="true"></i>
+                    </span>
+                    <input type="search" class="form-control buscador-input bg-transparent text-white border-secondary"
+                        placeholder="Buscar periféricos..." aria-label="Buscar productos">
+                </div>
+                <button class="btn btn-outline-light btn-sm user-btn" aria-label="Iniciar sesión">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                </button>
+                <button class="btn btn-outline-warning btn-sm cart-btn" onclick="toggleCart()" aria-label="Ver carrito">
+                    <i class="bi bi-cart3" aria-hidden="true"></i>
+                    <span class="badge bg-danger ms-1" id="cart-count" aria-live="polite">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="container-fluid px-3 px-md-4 my-4" id="main-content" role="main">
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+        <a href="index.html" class="btn btn-outline-secondary btn-sm" aria-label="Volver al inicio">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver
+        </a>
+        <h1 class="h3 mb-0">
+            <i class="bi bi-keyboard me-2" aria-hidden="true"></i>Periféricos
+        </h1>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters mb-4" role="group" aria-label="Filtrar periféricos por categoría">
+        <button class="filter-btn active" onclick="filterCards(this,'all')" aria-pressed="true">Todos</button>
+        <button class="filter-btn" onclick="filterCards(this,'gaming')" aria-pressed="false">Gaming</button>
+        <button class="filter-btn" onclick="filterCards(this,'barato')" aria-pressed="false">Económico</button>
+        <button class="filter-btn" onclick="filterCards(this,'premium')" aria-pressed="false">Premium</button>
+        <button class="filter-btn" onclick="filterCards(this,'oferta')" aria-pressed="false">Ofertas</button>
+    </div>
+
+    <!-- GRID -->
+    <section id="productos" aria-labelledby="titulo-perifericos">
+        <h2 id="titulo-perifericos" class="section-title mb-4">
+            <i class="bi bi-bag me-2" aria-hidden="true"></i>Periféricos disponibles
+        </h2>
+
+        <div class="productos">
+
+            <!-- HyperX Cloud Alpha -->
+            <article class="card card-hover" data-category="gaming" aria-label="Auriculares HyperX Cloud Alpha">
+                <span class="card-badge nuevo" aria-label="Etiqueta: Nuevo">Nuevo</span>
+                <div class="slider" role="region" aria-label="Imágenes de los auriculares HyperX">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <img src="img/auricular_hyper1.webp" class="active" alt="Auriculares HyperX Cloud Alpha, vista frontal" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/auricular_hyper2.webp" alt="Auriculares HyperX Cloud Alpha, vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/auricular_hyper3.webp" alt="Auriculares HyperX Cloud Alpha, vista general del producto" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">HyperX</div>
+                <h3 class="card-title-text">Auriculares HyperX Cloud Alpha</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 320 reseñas">★★★★★ <span>(320)</span></div>
+                <p class="card-specs">Sonido 7.1 · Micrófono desmontable · RGB</p>
+                <p class="price" aria-label="Precio: 350 soles">S/.350</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Auriculares HyperX Cloud Alpha', 350)" aria-label="Agregar auriculares HyperX al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Razer BlackWidow -->
+            <article class="card card-hover" data-category="gaming" aria-label="Teclado Mecánico Razer BlackWidow">
+                <div class="slider" role="region" aria-label="Imágenes del teclado Razer BlackWidow">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <img src="img/teclado_razer1.webp" class="active" alt="Teclado Razer BlackWidow, vista superior" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/teclado_razer2.webp" alt="Teclado Razer BlackWidow, detalle de teclas" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/teclado_razer3.webp" alt="Teclado Razer BlackWidow, vista general del producto" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Razer</div>
+                <h3 class="card-title-text">Teclado Mecánico Razer BlackWidow</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 410 reseñas">★★★★★ <span>(410)</span></div>
+                <p class="card-specs">Switch Green · RGB por tecla · Anti-ghosting</p>
+                <p class="price" aria-label="Precio: 520 soles">S/.520</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Teclado Razer BlackWidow', 520)" aria-label="Agregar teclado Razer al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Logitech G502 -->
+            <article class="card card-hover" data-category="gaming" aria-label="Mouse Logitech G502">
+                <div class="slider" role="region" aria-label="Imágenes del mouse Logitech G502">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <img src="img/mouse_logitech1.webp" class="active" alt="Mouse Logitech G502 HERO, vista superior" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/mouse_logitech2.webp" alt="Mouse Logitech G502 HERO, vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/mouse_logitech3.webp" alt="Mouse Logitech G502 HERO, vista general del producto" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Logitech</div>
+                <h3 class="card-title-text">Mouse Gamer Logitech G502 HERO</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 500 reseñas">★★★★★ <span>(500)</span></div>
+                <p class="card-specs">Sensor HERO · RGB · 25,600 DPI · 11 botones</p>
+                <p class="price" aria-label="Precio: 250 soles">S/.250</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Mouse Logitech G502 HERO', 250)" aria-label="Agregar mouse Logitech al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Mouse Básico Teraware -->
+            <article class="card card-hover" data-category="barato" aria-label="Mouse básico Teraware">
+                <div class="slider" role="region" aria-label="Imágenes del mouse Teraware">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <img src="img/mouse_teraware1.webp" class="active" alt="Mouse básico USB Teraware, vista superior" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/mouse_teraware2.webp" alt="Mouse básico USB Teraware, vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/mouse_teraware3.webp" alt="Mouse básico USB Teraware, vista inferior" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Teraware</div>
+                <h3 class="card-title-text">Mouse Básico USB Teraware</h3>
+                <div class="stars" aria-label="3 de 5 estrellas, 150 reseñas">★★★ <span>(150)</span></div>
+                <p class="card-specs">1,200 DPI · Conexión USB · Plug & Play</p>
+                <p class="price" aria-label="Precio: 25 soles">S/.25</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Mouse Básico USB Teraware', 25)" aria-label="Agregar mouse Teraware al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Teclado Básico Logitech -->
+            <article class="card card-hover" data-category="barato" aria-label="Teclado básico Logitech">
+                <div class="slider" role="region" aria-label="Imágenes del teclado básico Logitech">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <img src="img/teclado_logitech1.webp" class="active" alt="Teclado básico Logitech, vista superior" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/teclado_logitech2.webp" alt="Teclado básico Logitech, vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/teclado_logitech3.webp" alt="Teclado básico Logitech, vista general" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Logitech</div>
+                <h3 class="card-title-text">Teclado Básico Logitech K120</h3>
+                <div class="stars" aria-label="3 de 5 estrellas, 120 reseñas">★★★ <span>(120)</span></div>
+                <p class="card-specs">Membrana · USB · Resistente a derrames</p>
+                <p class="price" aria-label="Precio: 45 soles">S/.45</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Teclado Logitech K120', 45)" aria-label="Agregar teclado Logitech al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- SteelSeries Arctis Nova Pro -->
+            <article class="card card-hover" data-category="premium" aria-label="Auriculares SteelSeries Arctis Nova Pro">
+                <span class="card-badge" style="background:#7b2d8b;" aria-label="Etiqueta: Premium">Premium</span>
+                <div class="slider" role="region" aria-label="Imágenes de los auriculares SteelSeries">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <img src="img/auricular_artics1.webp" class="active" alt="Auriculares SteelSeries Arctis Nova Pro, vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/auricular_artics2.webp" alt="Auriculares SteelSeries Arctis Nova Pro, detalles del producto" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/auricular_artics3.webp" alt="Auriculares SteelSeries Arctis Nova Pro, vista general del producto" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">SteelSeries</div>
+                <h3 class="card-title-text">Arctis Nova Pro Wireless</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 280 reseñas">★★★★★ <span>(280)</span></div>
+                <p class="card-specs">Hi-Fi · Cancelación de ruido activa · Multiconexión</p>
+                <p class="price" aria-label="Precio: 950 soles">S/.950</p>
+                <button class="btn-cart mt-2" onclick="addToCart('SteelSeries Arctis Nova Pro', 950)" aria-label="Agregar auriculares SteelSeries al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Redragon M602 (Oferta) -->
+            <article class="card card-hover" data-category="oferta" aria-label="Mouse Redragon M602 en oferta">
+                <span class="card-badge oferta" aria-label="Etiqueta: Oferta">Oferta</span>
+                <div class="slider" role="region" aria-label="Imágenes del mouse Redragon M602">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <img src="img/mouse_redragon1.webp" class="active" alt="Mouse Redragon M602, vista superior con iluminación RGB" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/mouse_redragon2.webp" alt="Mouse Redragon M602, vista lateral con iluminación RGB" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/mouse_redragon3.webp" alt="Mouse Redragon M602, detalles del producto" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Redragon</div>
+                <h3 class="card-title-text">Mouse Redragon M602 RGB</h3>
+                <div class="stars" aria-label="4 de 5 estrellas, 210 reseñas">★★★★ <span>(210)</span></div>
+                <p class="card-specs">RGB · 7,200 DPI · 7 botones programables</p>
+                <p class="price-old" aria-label="Precio anterior: 120 soles"><s>S/.120</s></p>
+                <p class="price" aria-label="Precio actual: 70 soles">S/.70</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Mouse Redragon M602', 70)" aria-label="Agregar mouse Redragon al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+                        <!-- GLORIOUS GMMK PRO 75% -->
+            <article class="card card-hover" data-category="premium" aria-label="Teclado Glorious GMMK Pro 75%">
+                <div class="slider" role="region" aria-label="Imágenes del teclado Glorious GMMK Pro 75%">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <img src="img/tecladopro1.webp" class="active" alt="Teclado Glorious GMMK Pro 75%, vista superior" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/tecladopro2.webp" alt="Teclado Glorious GMMK Pro 75%, detalle de teclas" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/tecladopro3.webp" alt="Teclado Glorious GMMK Pro 75%, vista general del producto" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Glorious</div>
+                <h3 class="card-title-text">Teclado Glorious GMMK Pro 75%</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 290 reseñas">★★★★★ <span>(290)</span></div>
+                <p class="card-specs">Software Glorious Core · Iluminación RGB totalmente personalizable · Diseño dinámico del 75 %</p>
+                <p class="price" aria-label="Precio: 1,199 soles">S/.1,199</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Teclado Glorious GMMK Pro 75%', 1199)" aria-label="Agregar teclado Glorious al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+    <div class="container-fluid px-4 py-3 text-center">
+        <span class="fw-bold"><i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>TecnoFix</span>
+        <span class="text-muted ms-2">&copy; 2026 Los Chabales S.A.</span>
+    </div>
+</footer>
+
+<aside id="cart-panel" role="complementary" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0"><i class="bi bi-cart3 me-2" aria-hidden="true"></i>Carrito</h2>
+        <button class="btn btn-sm btn-outline-secondary" onclick="toggleCart()" aria-label="Cerrar carrito">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div id="cart-items" role="list" aria-live="polite"></div>
+</aside>
+
+<div id="toast-container" aria-live="polite" aria-atomic="true" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+
+<!-- ═══════════ MODAL LOGIN ═══════════ -->
+<div class="modal fade" id="modalLogin" tabindex="-1"
+    aria-labelledby="modalLoginLabel" aria-hidden="true"
+    role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header" style="background:#142b5c;">
+                <h2 class="modal-title h5 text-white" id="modalLoginLabel">
+                    <i class="bi bi-person-circle me-2" aria-hidden="true"></i>
+                    Iniciar sesión
+                </h2>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Cerrar modal"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                <form id="formLogin" novalidate aria-label="Formulario de inicio de sesión">
+
+                    <div class="mb-3">
+                        <label for="loginNombre" class="form-label fw-semibold">
+                            Nombre <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="loginNombre"
+                            name="nombre" placeholder="Ej: Juan Pérez"
+                            required aria-required="true" autocomplete="name">
+                        <div class="invalid-feedback">Ingresa tu nombre.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="loginCorreo" class="form-label fw-semibold">
+                            Correo electrónico <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        <input type="email" class="form-control" id="loginCorreo"
+                            name="correo" placeholder="ejemplo@correo.com"
+                            required aria-required="true" autocomplete="email">
+                        <div class="invalid-feedback">Ingresa un correo válido.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>
+                        Ingresar
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

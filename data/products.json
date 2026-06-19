@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nombre": "iPhone 14 Pro",
+    "descripcion": "Smartphone Apple, 128GB, color negro",
+    "precio": 3899,
+    "categoria": "Smartphones",
+    "imagen": "img/Celulares.webp",
+    "url": "celulares.html"
+  },
+  {
+    "id": 2,
+    "nombre": "Laptop Gamer XYZ",
+    "descripcion": "Laptop con GPU dedicada, 16GB RAM",
+    "precio": 4599,
+    "categoria": "Laptops",
+    "imagen": "img/Laptops.webp",
+    "url": "laptops.html"
+  }
+]

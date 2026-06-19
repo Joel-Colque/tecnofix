@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TecnoFix — Laptops para gaming, trabajo y estudio. MacBook, Asus ROG, Lenovo, HP y Dell.">
+
+    <title>TecnoFix - Laptops</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="laptops">
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-tecnofix sticky-top" aria-label="Navegación principal">
+    <div class="container-fluid px-3">
+        <a class="navbar-brand fw-bold fs-4" href="index.html" aria-label="TecnoFix — Inicio">
+            <i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>TecnoFix
+        </a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="laptops.html">Laptops</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#servicios">Reparaciones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#contacto-form">Contacto</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-transparent border-secondary">
+                        <i class="bi bi-search text-white" aria-hidden="true"></i>
+                    </span>
+                    <input type="search" class="form-control buscador-input bg-transparent text-white border-secondary"
+                        placeholder="Buscar..." aria-label="Buscar productos">
+                </div>
+                <button class="btn btn-outline-light btn-sm user-btn" aria-label="Iniciar sesión">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                </button>
+                <button class="btn btn-outline-warning btn-sm cart-btn" onclick="toggleCart()" aria-label="Ver carrito">
+                    <i class="bi bi-cart3" aria-hidden="true"></i>
+                    <span class="badge bg-danger ms-1" id="cart-count" aria-live="polite">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="container-fluid px-3 px-md-4 my-4" id="main-content" role="main">
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+        <a href="index.html" class="btn btn-outline-secondary btn-sm" aria-label="Volver al inicio">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver
+        </a>
+        <h1 class="h3 mb-0">
+            <i class="bi bi-laptop me-2" aria-hidden="true"></i>Laptops
+        </h1>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters mb-4" role="group" aria-label="Filtrar laptops por categoría">
+        <button class="filter-btn active" onclick="filterCards(this,'all')" aria-pressed="true">Todos</button>
+        <button class="filter-btn" onclick="filterCards(this,'trabajo')" aria-pressed="false">Trabajo</button>
+        <button class="filter-btn" onclick="filterCards(this,'gaming')" aria-pressed="false">Gaming</button>
+        <button class="filter-btn" onclick="filterCards(this,'estudiante')" aria-pressed="false">Estudiante</button>
+        <button class="filter-btn" onclick="filterCards(this,'oferta')" aria-pressed="false">Ofertas</button>
+    </div>
+
+    <!-- GRID -->
+    <section id="productos" aria-labelledby="titulo-laptops">
+        <h2 id="titulo-laptops" class="section-title mb-4">
+            <i class="bi bi-bag me-2" aria-hidden="true"></i>Laptops disponibles
+        </h2>
+
+        <div class="productos">
+
+            <!-- MacBook Air M2 -->
+            <article class="card card-hover" data-category="trabajo" aria-label="MacBook Air M2">
+                <span class="card-badge nuevo" aria-label="Etiqueta: Nuevo">Nuevo</span>
+                <div class="slider" role="region" aria-label="Imágenes del MacBook Air M2">
+                    <img src="img/mac1.webp" class="active" alt="MacBook Air M2 vista frontal" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/mac2.webp" alt="MacBook Air M2 vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/mac3.webp" alt="MacBook Air M2 teclado" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Apple</div>
+                <h3 class="card-title-text">MacBook Air M2</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 499 reseñas">★★★★★ <span>(499)</span></div>
+                <p class="card-specs">M2 chip · 8GB RAM · 256GB SSD · 13.6"</p>
+                <p class="price" aria-label="Precio: 4299 soles">S/.4,299</p>
+                <button class="btn-cart mt-2" onclick="addToCart('MacBook Air M2', 4299)" aria-label="Agregar MacBook Air M2 al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Asus ROG -->
+            <article class="card card-hover" data-category="gaming" aria-label="Asus ROG en oferta">
+                <span class="card-badge oferta" aria-label="Etiqueta: Oferta">Oferta</span>
+                <div class="slider" role="region" aria-label="Imágenes del Asus ROG">
+                    <img src="img/asus1.webp" class="active" alt="Asus ROG vista frontal" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/asus2.webp" alt="Asus ROG vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/asus3.webp" alt="Asus ROG teclado RGB" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Asus</div>
+                <h3 class="card-title-text">Asus ROG Strix</h3>
+                <div class="stars" aria-label="4 de 5 estrellas, 356 reseñas">★★★★ <span>(356)</span></div>
+                <p class="card-specs">Intel Core i7 · 16GB RAM · 1TB SSD · RTX 4060</p>
+                <p class="price-old" aria-label="Precio anterior: 5000 soles"><s>S/.5,000</s></p>
+                <p class="price" aria-label="Precio actual: 4500 soles">S/.4,500</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Asus ROG Strix', 4500)" aria-label="Agregar Asus ROG al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Acer Nitro V 15 -->
+            <article class="card card-hover" data-category="gaming" aria-label="Acer Nitro V 15">
+                <div class="slider" role="region" aria-label="Imágenes del Acer Nitro V 15">
+                    <img src="img/acer1.webp" class="active" alt="Acer Nitro V 15 vista frontal" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/acer2.webp" alt="Acer Nitro V 15 vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/acer3.webp" alt="Acer Nitro V 15 teclado RGB" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Acer</div>
+                <h3 class="card-title-text">Acer Nitro V 15</h3>
+                <div class="stars" aria-label="4 de 5 estrellas, 360 reseñas">★★★★ <span>(360)</span></div>
+                <p class="card-specs">Intel Core i5 · 16GB RAM · 512GB SSD · 15,6"</p>
+                <p class="price" aria-label="Precio: 4,059 soles">S/.4,059</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Acer Nitro V 15', 4059)" aria-label="Agregar Acer Nitro V 15 al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Lenovo IdeaPad -->
+            <article class="card card-hover" data-category="estudiante" aria-label="Lenovo IdeaPad">
+                <div class="slider" role="region" aria-label="Imágenes del Lenovo IdeaPad">
+                    <img src="img/lenovo1.webp" class="active" alt="Lenovo IdeaPad vista frontal" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/lenovo2.webp" alt="Lenovo IdeaPad vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/lenovo3.webp" alt="Lenovo IdeaPad teclado" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Lenovo</div>
+                <h3 class="card-title-text">Lenovo IdeaPad Slim 5</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 405 reseñas">★★★★★ <span>(405)</span></div>
+                <p class="card-specs">Intel Core i5 · 8GB RAM · 512GB SSD · 14"</p>
+                <p class="price" aria-label="Precio: 2800 soles">S/.2,800</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Lenovo IdeaPad Slim 5', 2800)" aria-label="Agregar Lenovo IdeaPad al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- HP Pavilion -->
+            <article class="card card-hover" data-category="oferta" aria-label="HP Pavilion en oferta">
+                <span class="card-badge oferta" aria-label="Etiqueta: Oferta">Oferta</span>
+                <div class="slider" role="region" aria-label="Imágenes del HP Pavilion">
+                    <img src="img/hp1.webp" class="active" alt="HP Pavilion vista frontal" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/hp2.webp" alt="HP Pavilion vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/hp3.webp" alt="HP Pavilion teclado" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">HP</div>
+                <h3 class="card-title-text">HP Pavilion 15</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 333 reseñas">★★★★★ <span>(333)</span></div>
+                <p class="card-specs">Intel Core i5 · 8GB RAM · 512GB SSD · 15.6"</p>
+                <p class="price-old" aria-label="Precio anterior: 3000 soles"><s>S/.3,000</s></p>
+                <p class="price" aria-label="Precio actual: 2500 soles">S/.2,500</p>
+                <button class="btn-cart mt-2" onclick="addToCart('HP Pavilion 15', 2500)" aria-label="Agregar HP Pavilion al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Dell Inspiron -->
+            <article class="card card-hover" data-category="trabajo" aria-label="Dell Inspiron">
+                <div class="slider" role="region" aria-label="Imágenes del Dell Inspiron">
+                    <img src="img/DELL1.webp" class="active" alt="Dell Inspiron vista frontal" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/DELL2.webp" alt="Dell Inspiron vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/DELL3.webp" alt="Dell Inspiron teclado" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Dell</div>
+                <h3 class="card-title-text">Dell Inspiron 15</h3>
+                <div class="stars" aria-label="3 de 5 estrellas, 230 reseñas">★★★ <span>(230)</span></div>
+                <p class="card-specs">Intel Core i5 · 8GB RAM · 512GB SSD · 15.6"</p>
+                <p class="price" aria-label="Precio: 3100 soles">S/.3,100</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Dell Inspiron 15', 3100)" aria-label="Agregar Dell Inspiron al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Asus Zenbook -->
+            <article class="card card-hover" data-category="estudiante" aria-label="Asus Zenbook">
+                <div class="slider" role="region" aria-label="Imágenes del Asus Zenbook">
+                    <img src="img/asusestud1.webp" class="active" alt="Asus Zenbook vista frontal" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/asusestud2.webp" alt="Asus Zenbook vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/asusestud3.webp" alt="Asus Zenbook teclado" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Asus</div>
+                <h3 class="card-title-text">Asus Zenbook 14 OLED</h3>
+                <div class="stars" aria-label="4 de 5 estrellas, 420 reseñas">★★★★ <span>(420)</span></div>
+                <p class="card-specs">AMD Ryzen™ 7 · 16GB RAM · 1TB M.2 SSD · 14,0"</p>
+                <p class="price" aria-label="Precio: 4,499 soles">S/.4,499</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Asus Zenbook 14 OLED', 4499)" aria-label="Agregar Asus Zenbook 14 OLED al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Asus ProArt P16 -->
+            <article class="card card-hover" data-category="trabajo" aria-label="Asus ProArt P16">
+                <div class="slider" role="region" aria-label="Imágenes del Asus ProArt P16">
+                    <img src="img/asuswork1.webp" class="active" alt="Asus ProArt P16 vista frontal" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/asuswork2.webp" alt="Asus ProArt P16 vista lateral" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/asuswork3.webp" alt="Asus ProArt P16 teclado" width="600" height="500" loading="lazy" decoding="async">
+                    <button class="slider-btn prev" onclick="moveSlide(this,-1)" aria-label="Imagen anterior">❮</button>
+                    <button class="slider-btn next" onclick="moveSlide(this,1)" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="card-brand">Asus</div>
+                <h3 class="card-title-text">Asus ProArt P16</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 316 reseñas">★★★★★ <span>(316)</span></div>
+                <p class="card-specs">AMD Ryzen™ AI 9 · 32GB RAM · 4TB SSD · 16,0"</p>
+                <p class="price" aria-label="Precio: 12,199 soles">S/.12,199</p>
+                <button class="btn-cart mt-2" onclick="addToCart('Asus ProArt P16', 12199)" aria-label="Agregar Asus ProArt P16 al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+    <div class="container-fluid px-4 py-3 text-center">
+        <span class="fw-bold"><i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>TecnoFix</span>
+        <span class="text-muted ms-2">&copy; 2026 Los Chabales S.A.</span>
+    </div>
+</footer>
+
+<aside id="cart-panel" role="complementary" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0"><i class="bi bi-cart3 me-2" aria-hidden="true"></i>Carrito</h2>
+        <button class="btn btn-sm btn-outline-secondary" onclick="toggleCart()" aria-label="Cerrar carrito">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div id="cart-items" role="list" aria-live="polite"></div>
+</aside>
+
+<div id="toast-container" aria-live="polite" aria-atomic="true" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+
+<!-- ═══════════ MODAL LOGIN ═══════════ -->
+<div class="modal fade" id="modalLogin" tabindex="-1"
+    aria-labelledby="modalLoginLabel" aria-hidden="true"
+    role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header" style="background:#142b5c;">
+                <h2 class="modal-title h5 text-white" id="modalLoginLabel">
+                    <i class="bi bi-person-circle me-2" aria-hidden="true"></i>
+                    Iniciar sesión
+                </h2>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Cerrar modal"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                <form id="formLogin" novalidate aria-label="Formulario de inicio de sesión">
+
+                    <div class="mb-3">
+                        <label for="loginNombre" class="form-label fw-semibold">
+                            Nombre <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="loginNombre"
+                            name="nombre" placeholder="Ej: Juan Pérez"
+                            required aria-required="true" autocomplete="name">
+                        <div class="invalid-feedback">Ingresa tu nombre.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="loginCorreo" class="form-label fw-semibold">
+                            Correo electrónico <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        <input type="email" class="form-control" id="loginCorreo"
+                            name="correo" placeholder="ejemplo@correo.com"
+                            required aria-required="true" autocomplete="email">
+                        <div class="invalid-feedback">Ingresa un correo válido.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>
+                        Ingresar
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

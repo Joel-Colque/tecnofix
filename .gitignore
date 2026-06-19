@@ -1,0 +1,6 @@
+node_modules/
+npm-debug.log
+.env
+data/products.json.bak
+*.log
+.DS_Store

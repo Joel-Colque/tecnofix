@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TecnoFix — Catálogo de smartphones: iPhones, Samsung, Xiaomi y más marcas.">
+
+    <title>TecnoFix - Smartphones</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="celulares">
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-tecnofix sticky-top" aria-label="Navegación principal">
+    <div class="container-fluid px-3">
+        <a class="navbar-brand fw-bold fs-4" href="index.html" aria-label="TecnoFix — Inicio">
+            <i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>TecnoFix
+        </a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="celulares.html">Smartphones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#servicios">Reparaciones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#contacto-form">Contacto</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-transparent border-secondary">
+                        <i class="bi bi-search text-white" aria-hidden="true"></i>
+                    </span>
+                    <input type="search" class="form-control buscador-input bg-transparent text-white border-secondary"
+                        placeholder="Buscar..." aria-label="Buscar productos">
+                </div>
+                <button class="btn btn-outline-light btn-sm user-btn" aria-label="Iniciar sesión">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                </button>
+                <button class="btn btn-outline-warning btn-sm cart-btn" onclick="toggleCart()" aria-label="Ver carrito">
+                    <i class="bi bi-cart3" aria-hidden="true"></i>
+                    <span class="badge bg-danger ms-1" id="cart-count" aria-live="polite">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="container-fluid px-3 px-md-4 my-4" id="main-content" role="main">
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+        <a href="index.html" class="btn btn-outline-secondary btn-sm" aria-label="Volver al inicio">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver
+        </a>
+        <h1 class="h3 mb-0">
+            <i class="bi bi-phone me-2" aria-hidden="true"></i>Smartphones
+        </h1>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters mb-4" role="group" aria-label="Filtrar smartphones por categoría">
+        <button class="filter-btn active" onclick="filterCards(this, 'all')" aria-pressed="true">Todos</button>
+        <button class="filter-btn" onclick="filterCards(this, 'barato')" aria-pressed="false">Económico</button>
+        <button class="filter-btn" onclick="filterCards(this, 'premium')" aria-pressed="false">Premium</button>
+        <button class="filter-btn" onclick="filterCards(this, 'camara')" aria-pressed="false">Cámara</button>
+        <button class="filter-btn" onclick="filterCards(this, 'oferta')" aria-pressed="false">Ofertas</button>
+    </div>
+
+    <!-- GRID DE PRODUCTOS -->
+    <section id="productos" aria-labelledby="titulo-celulares">
+        <h2 id="titulo-celulares" class="section-title mb-4">
+            <i class="bi bi-bag me-2" aria-hidden="true"></i>Productos disponibles
+        </h2>
+
+        <div class="productos">
+
+            <!-- iPhone 17 Pro Max -->
+            <article class="card card-hover" data-category="premium" aria-label="iPhone 17 Pro Max">
+                <span class="card-badge nuevo" aria-label="Etiqueta: Nuevo">Nuevo</span>
+                <div class="slider" role="region" aria-label="Imágenes del iPhone 17 Pro Max">
+                    <img src="img/17_pro_max_azul.webp" class="active" alt="iPhone 17 Pro Max color Azul Oscuro" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/17_promax_blanco-O.webp" alt="iPhone 17 Pro Max color Blanco" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/17promax_naranja.webp" alt="iPhone 17 Pro Max color Naranja" width="600" height="500" loading="lazy" decoding="async">
+                </div>
+                <div class="card-brand">Apple</div>
+                <h3 class="card-title-text">iPhone 17 Pro Max</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 520 reseñas">★★★★★ <span>(520)</span></div>
+                <p class="card-specs">A19 Pro chip · 8GB RAM · 256GB · 6.9"</p>
+                <p class="price" aria-label="Precio: 5200 soles">S/.5,200</p>
+                <div class="color-buttons" role="group" aria-label="Seleccionar color">
+                    <button class="color-btn active" style="background:#303097" onclick="changeImage(this,0)" aria-label="Color Azul Oscuro" title="Azul Oscuro"></button>
+                    <button class="color-btn" style="background:#fff;border:1px solid #ccc" onclick="changeImage(this,1)" aria-label="Color Blanco" title="Blanco"></button>
+                    <button class="color-btn" style="background:#ff8801" onclick="changeImage(this,2)" aria-label="Color Naranja" title="Naranja"></button>
+                </div>
+                <button class="btn-cart mt-2" onclick="addToCart('iPhone 17 Pro Max', 5200)" aria-label="Agregar iPhone 17 Pro Max al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- iPhone 16 Pro Max -->
+            <article class="card card-hover" data-category="premium" aria-label="iPhone 16 Pro Max">
+                <div class="slider" role="region" aria-label="Imágenes del iPhone 16 Pro Max">
+                    <img src="img/16promax_desierto.webp" class="active" alt="iPhone 16 Pro Max color Desierto" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/16promax_gris.webp" alt="iPhone 16 Pro Max color Gris" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/compare-iphone-16-pro-titanio-preto (1).webp" alt="iPhone 16 Pro Max color Negro Titanio" width="400" height="300" loading="lazy" decoding="async">
+                </div>
+                <div class="card-brand">Apple</div>
+                <h3 class="card-title-text">iPhone 16 Pro Max</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 499 reseñas">★★★★★ <span>(499)</span></div>
+                <p class="card-specs">A18 Pro chip · 8GB RAM · 256GB · 6.9"</p>
+                <p class="price" aria-label="Precio: 4600 soles">S/.4,600</p>
+                <div class="color-buttons" role="group" aria-label="Seleccionar color">
+                    <button class="color-btn active" style="background:#f3bc8c" onclick="changeImage(this,0)" aria-label="Color Desierto" title="Desierto"></button>
+                    <button class="color-btn" style="background:#626166" onclick="changeImage(this,1)" aria-label="Color Gris" title="Gris"></button>
+                    <button class="color-btn" style="background:#000" onclick="changeImage(this,2)" aria-label="Color Negro" title="Negro"></button>
+                </div>
+                <button class="btn-cart mt-2" onclick="addToCart('iPhone 16 Pro Max', 4600)" aria-label="Agregar iPhone 16 Pro Max al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- iPhone 15 Pro Max -->
+            <article class="card card-hover" data-category="premium" aria-label="iPhone 15 Pro Max">
+                <div class="slider" role="region" aria-label="Imágenes del iPhone 15 Pro Max">
+                    <img src="img/15promax_gris.webp" class="active" alt="iPhone 15 Pro Max color Gris" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/15promax_azul.webp" alt="iPhone 15 Pro Max color Azul Oscuro" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/15promax_blanco.webp" alt="iPhone 15 Pro Max color Blanco" width="600" height="500" loading="lazy" decoding="async">
+                </div>
+                <div class="card-brand">Apple</div>
+                <h3 class="card-title-text">iPhone 15 Pro Max</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 450 reseñas">★★★★★ <span>(450)</span></div>
+                <p class="card-specs">A17 Pro chip · 8GB RAM · 256GB · 6.7"</p>
+                <p class="price" aria-label="Precio: 4250 soles">S/.4,250</p>
+                <div class="color-buttons" role="group" aria-label="Seleccionar color">
+                    <button class="color-btn active" style="background:#808080" onclick="changeImage(this,0)" aria-label="Color Gris" title="Gris"></button>
+                    <button class="color-btn" style="background:#00008b" onclick="changeImage(this,1)" aria-label="Color Azul" title="Azul Oscuro"></button>
+                    <button class="color-btn" style="background:#fff;border:1px solid #ccc" onclick="changeImage(this,2)" aria-label="Color Blanco" title="Blanco"></button>
+                </div>
+                <button class="btn-cart mt-2" onclick="addToCart('iPhone 15 Pro Max', 4250)" aria-label="Agregar iPhone 15 Pro Max al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Samsung Galaxy A15 -->
+            <article class="card card-hover" data-category="barato" aria-label="Samsung Galaxy A15">
+                <div class="slider" role="region" aria-label="Imágenes del Samsung Galaxy A15">
+                    <img src="img/samsuga15_negro.webp" class="active" alt="Samsung Galaxy A15 color Negro" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/samsunga15_blanco.webp" alt="Samsung Galaxy A15 color Blanco" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/samsunga15_amarillo.webp" alt="Samsung Galaxy A15 color Amarillo" width="600" height="500" loading="lazy" decoding="async">
+                </div>
+                <div class="card-brand">Samsung</div>
+                <h3 class="card-title-text">Samsung Galaxy A15</h3>
+                <div class="stars" aria-label="4 de 5 estrellas, 260 reseñas">★★★★ <span>(260)</span></div>
+                <p class="card-specs">Exynos 1330 · 6GB RAM · 128GB · 6.5"</p>
+                <p class="price" aria-label="Precio: 499 soles">S/.499</p>
+                <div class="color-buttons" role="group" aria-label="Seleccionar color">
+                    <button class="color-btn active" style="background:#000" onclick="changeImage(this,0)" aria-label="Color Negro" title="Negro"></button>
+                    <button class="color-btn" style="background:#fff;border:1px solid #ccc" onclick="changeImage(this,1)" aria-label="Color Blanco" title="Blanco"></button>
+                    <button class="color-btn" style="background:#ffff00" onclick="changeImage(this,2)" aria-label="Color Amarillo" title="Amarillo"></button>
+                </div>
+                <button class="btn-cart mt-2" onclick="addToCart('Samsung Galaxy A15', 499)" aria-label="Agregar Samsung Galaxy A15 al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Xiaomi Redmi 13C -->
+            <article class="card card-hover" data-category="barato" aria-label="Xiaomi Redmi 13C">
+                <div class="slider" role="region" aria-label="Imágenes del Xiaomi Redmi 13C">
+                    <img src="img/xiaomiredmi13c_negro.webp" class="active" alt="Xiaomi Redmi 13C color Negro" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/xiaomiredmi13c_verde.webp" alt="Xiaomi Redmi 13C color Verde" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/xiaomiredmi13c_azul.webp" alt="Xiaomi Redmi 13C color Azul" width="600" height="500" loading="lazy" decoding="async">
+                </div>
+                <div class="card-brand">Xiaomi</div>
+                <h3 class="card-title-text">Xiaomi Redmi 13C</h3>
+                <div class="stars" aria-label="4 de 5 estrellas, 315 reseñas">★★★★ <span>(315)</span></div>
+                <p class="card-specs">Dimensity 6100+ · 8GB RAM · 256GB · 6.52"</p>
+                <p class="price" aria-label="Precio: 399 soles">S/.399</p>
+                <div class="color-buttons" role="group" aria-label="Seleccionar color">
+                    <button class="color-btn active" style="background:#000" onclick="changeImage(this,0)" aria-label="Color Negro" title="Negro"></button>
+                    <button class="color-btn" style="background:#92d392" onclick="changeImage(this,1)" aria-label="Color Verde" title="Verde"></button>
+                    <button class="color-btn" style="background:#6baed7" onclick="changeImage(this,2)" aria-label="Color Azul" title="Azul"></button>
+                </div>
+                <button class="btn-cart mt-2" onclick="addToCart('Xiaomi Redmi 13C', 399)" aria-label="Agregar Xiaomi Redmi 13C al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Samsung Galaxy S25 Ultra -->
+            <article class="card card-hover" data-category="camara" aria-label="Samsung Galaxy S25 Ultra">
+                <div class="slider" role="region" aria-label="Imágenes del Samsung Galaxy S25 Ultra">
+                    <img src="img/samsungs25ultra_negro.webp" class="active" alt="Samsung Galaxy S25 Ultra color Negro" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/samsunggalaxys25_gris.webp" alt="Samsung Galaxy S25 Ultra color Gris" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/samsunggalaxys25ultra_dorado.webp" alt="Samsung Galaxy S25 Ultra color Dorado" width="600" height="500" loading="lazy" decoding="async">
+                </div>
+                <div class="card-brand">Samsung</div>
+                <h3 class="card-title-text">Samsung Galaxy S25 Ultra</h3>
+                <div class="stars" aria-label="5 de 5 estrellas, 405 reseñas">★★★★★ <span>(405)</span></div>
+                <p class="card-specs">Snapdragon 8 Elite · 12GB RAM · 512GB · 6.9"</p>
+                <p class="price" aria-label="Precio: 3499 soles">S/.3,499</p>
+                <div class="color-buttons" role="group" aria-label="Seleccionar color">
+                    <button class="color-btn active" style="background:#000" onclick="changeImage(this,0)" aria-label="Color Negro" title="Negro"></button>
+                    <button class="color-btn" style="background:#a9a5a5" onclick="changeImage(this,1)" aria-label="Color Gris" title="Gris"></button>
+                    <button class="color-btn" style="background:#dfbf0c" onclick="changeImage(this,2)" aria-label="Color Dorado" title="Dorado"></button>
+                </div>
+                <button class="btn-cart mt-2" onclick="addToCart('Samsung Galaxy S25 Ultra', 3499)" aria-label="Agregar Samsung Galaxy S25 Ultra al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Poco X6 Pro (Oferta) -->
+            <article class="card card-hover" data-category="oferta" aria-label="Poco X6 Pro en oferta">
+                <span class="card-badge oferta" aria-label="Etiqueta: Oferta">Oferta</span>
+                <div class="slider" role="region" aria-label="Imágenes del Poco X6 Pro">
+                    <img src="img/pocox6pro_negro.webp" class="active" alt="Poco X6 Pro color Negro" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/pocox6pro_amarrillo.webp" alt="Poco X6 Pro color Amarillo" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/pocox6pro_gris.webp" alt="Poco X6 Pro color Gris" width="600" height="500" loading="lazy" decoding="async">
+                </div>
+                <div class="card-brand">Poco</div>
+                <h3 class="card-title-text">Poco X6 Pro</h3>
+                <div class="stars" aria-label="4 de 5 estrellas, 412 reseñas">★★★★ <span>(412)</span></div>
+                <p class="card-specs">Dimensity 920 · 8GB RAM · 256GB · 6.67"</p>
+                <p class="price-old" aria-label="Precio anterior: 1999 soles"><s>S/.1,999</s></p>
+                <p class="price" aria-label="Precio actual: 999 soles">S/.999</p>
+                <div class="color-buttons" role="group" aria-label="Seleccionar color">
+                    <button class="color-btn active" style="background:#000" onclick="changeImage(this,0)" aria-label="Color Negro" title="Negro"></button>
+                    <button class="color-btn" style="background:#ffff00" onclick="changeImage(this,1)" aria-label="Color Amarillo" title="Amarillo"></button>
+                    <button class="color-btn" style="background:#808080" onclick="changeImage(this,2)" aria-label="Color Gris" title="Gris"></button>
+                </div>
+                <button class="btn-cart mt-2" onclick="addToCart('Poco X6 Pro', 999)" aria-label="Agregar Poco X6 Pro al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+            <!-- Realme Narzo 70 (Oferta) -->
+            <article class="card card-hover" data-category="oferta" aria-label="Realme Narzo 70 en oferta">
+                <span class="card-badge oferta" aria-label="Etiqueta: Oferta">Oferta</span>
+                <div class="slider" role="region" aria-label="Imágenes del Realme Narzo 70">
+                    <img src="img/realme70.webp" class="active" alt="Realme Narzo 70 color Verde" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/realme70_celeste.webp" alt="Realme Narzo 70 color Celeste" width="600" height="500" loading="lazy" decoding="async">
+                    <img src="img/realme70_dorado.webp" alt="Realme Narzo 70 color Dorado" width="600" height="500" loading="lazy" decoding="async">
+                </div>
+                <div class="card-brand">Realme</div>
+                <h3 class="card-title-text">Realme Narzo 70</h3>
+                <div class="stars" aria-label="4 de 5 estrellas, 387 reseñas">★★★★ <span>(387)</span></div>
+                <p class="card-specs">Helio G99 · 8GB RAM · 128GB · 6.5"</p>
+                <p class="price-old" aria-label="Precio anterior: 1499 soles"><s>S/.1,499</s></p>
+                <p class="price" aria-label="Precio actual: 749 soles">S/.749</p>
+                <div class="color-buttons" role="group" aria-label="Seleccionar color">
+                    <button class="color-btn active" style="background:#307730" onclick="changeImage(this,0)" aria-label="Color Verde" title="Verde"></button>
+                    <button class="color-btn" style="background:#8ebae9" onclick="changeImage(this,1)" aria-label="Color Celeste" title="Celeste"></button>
+                    <button class="color-btn" style="background:#cbcb0c" onclick="changeImage(this,2)" aria-label="Color Dorado" title="Dorado"></button>
+                </div>
+                <button class="btn-cart mt-2" onclick="addToCart('Realme Narzo 70', 749)" aria-label="Agregar Realme Narzo 70 al carrito">
+                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Agregar al carrito
+                </button>
+            </article>
+
+        </div>
+    </section>
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer" role="contentinfo">
+    <div class="container-fluid px-4 py-3 text-center">
+        <span class="fw-bold"><i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>TecnoFix</span>
+        <span class="text-muted ms-2">&copy; 2026 Los Chabales S.A.</span>
+    </div>
+</footer>
+
+<!-- Panel Carrito -->
+<aside id="cart-panel" role="complementary" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0"><i class="bi bi-cart3 me-2" aria-hidden="true"></i>Carrito</h2>
+        <button class="btn btn-sm btn-outline-secondary" onclick="toggleCart()" aria-label="Cerrar carrito">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div id="cart-items" role="list" aria-live="polite"></div>
+</aside>
+
+<div id="toast-container" aria-live="polite" aria-atomic="true" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+
+<!-- ═══════════ MODAL LOGIN ═══════════ -->
+<div class="modal fade" id="modalLogin" tabindex="-1"
+    aria-labelledby="modalLoginLabel" aria-hidden="true"
+    role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header" style="background:#142b5c;">
+                <h2 class="modal-title h5 text-white" id="modalLoginLabel">
+                    <i class="bi bi-person-circle me-2" aria-hidden="true"></i>
+                    Iniciar sesión
+                </h2>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Cerrar modal"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                <form id="formLogin" novalidate aria-label="Formulario de inicio de sesión">
+
+                    <div class="mb-3">
+                        <label for="loginNombre" class="form-label fw-semibold">
+                            Nombre <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="loginNombre"
+                            name="nombre" placeholder="Ej: Juan Pérez"
+                            required aria-required="true" autocomplete="name">
+                        <div class="invalid-feedback">Ingresa tu nombre.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="loginCorreo" class="form-label fw-semibold">
+                            Correo electrónico <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        <input type="email" class="form-control" id="loginCorreo"
+                            name="correo" placeholder="ejemplo@correo.com"
+                            required aria-required="true" autocomplete="email">
+                        <div class="invalid-feedback">Ingresa un correo válido.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>
+                        Ingresar
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

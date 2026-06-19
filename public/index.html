@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TecnoFix — Venta y reparación de tecnología en Lima. Celulares, laptops y periféricos.">
+
+    <title>TecnoFix - Venta y Reparación</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Íconos Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Datos iniciales de productos como fallback para Live Server -->
+    <script>
+        window.DEFAULT_PRODUCTS = [
+            {
+                "id": 1,
+                "nombre": "iPhone 14 Pro",
+                "descripcion": "Smartphone Apple, 128GB, color negro",
+                "precio": 3899,
+                "categoria": "Smartphones",
+                "imagen": "img/Celulares.webp",
+                "url": "celulares.html",
+                "activo": true
+            },
+            {
+                "id": 2,
+                "nombre": "Laptop Gamer XYZ",
+                "descripcion": "Laptop con GPU dedicada, 16GB RAM",
+                "precio": 4599,
+                "categoria": "Laptops",
+                "imagen": "img/Laptops.webp",
+                "url": "laptops.html",
+                "activo": true
+            }
+        ];
+    </script>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR (Bootstrap responsiva) ═══════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-tecnofix sticky-top" aria-label="Navegación principal">
+    <div class="container-fluid px-3">
+
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold fs-4" href="index.html" aria-label="TecnoFix — Inicio">
+            <i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>TecnoFix
+        </a>
+
+        <!-- Botón hamburguesa para móvil -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menú de navegación">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menú colapsable -->
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="#productos">
+                        <i class="bi bi-grid me-1" aria-hidden="true"></i>Productos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#servicios">
+                        <i class="bi bi-tools me-1" aria-hidden="true"></i>Reparaciones
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contacto-form">
+                        <i class="bi bi-envelope me-1" aria-hidden="true"></i>Contacto
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Buscador + botones -->
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-transparent border-secondary">
+                        <i class="bi bi-search text-white" aria-hidden="true"></i>
+                    </span>
+                    <input type="search" class="form-control buscador-input bg-transparent text-white border-secondary"
+                    placeholder="Buscar productos..."
+                    aria-label="Buscar productos">
+                </div>
+                <button class="btn btn-outline-light btn-sm user-btn" aria-label="Iniciar sesión">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                </button>
+                <button class="btn btn-outline-success btn-sm admin-btn" id="adminBtn" aria-label="Administrar productos">
+                    <i class="bi bi-tools" aria-hidden="true"></i>
+                </button>
+                <button class="btn btn-outline-warning btn-sm cart-btn" onclick="toggleCart()" aria-label="Ver carrito de compras">
+                    <i class="bi bi-cart3" aria-hidden="true"></i>
+                    <span class="badge bg-danger ms-1" id="cart-count" aria-live="polite">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════════ BANNER ═══════════ -->
+<section class="banner" role="banner" aria-label="Bienvenida TecnoFix">
+    <div class="banner-overlay">
+        <h1 class="banner-title">Todo en tecnología en un solo lugar</h1>
+        <p class="banner-subtitle">Compra, repara y mejora tus dispositivos</p>
+        <a href="#productos" class="btn btn-warning btn-lg mt-3 fw-bold">
+            <i class="bi bi-lightning-fill me-1" aria-hidden="true"></i>Ver productos
+        </a>
+    </div>
+</section>
+
+<!-- ═══════════ CONTENIDO PRINCIPAL ═══════════ -->
+<main class="container-fluid px-3 px-md-4" id="main-content" role="main">
+
+    <!-- PRODUCTOS -->
+    <section id="productos" class="my-5" aria-labelledby="titulo-productos">
+        <h2 id="titulo-productos" class="section-title">
+            <i class="bi bi-bag-fill me-2" aria-hidden="true"></i>Productos
+        </h2>
+
+        <div id="product-list" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+            <!-- Los productos se cargarán dinámicamente desde /api/productos -->
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="my-5" aria-labelledby="titulo-servicios">
+        <h2 id="titulo-servicios" class="section-title">
+            <i class="bi bi-wrench-adjustable me-2" aria-hidden="true"></i>Servicios de Reparación
+        </h2>
+
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col">
+                <article class="card h-100 card-hover" aria-label="Soporte técnico avanzado">
+                    <img src="img/SoporteAvanzado.webp" class="card-img-top img-fluid" alt="Soporte técnico avanzado" loading="lazy" decoding="async">
+                    <div class="card-body">
+                        <h3 class="card-title h5">
+                            <i class="bi bi-server me-2 text-primary" aria-hidden="true"></i>
+                            Soporte Técnico Avanzado
+                        </h3>
+                        <p class="card-text text-muted">
+                            Instalación de servidores, redes, cableado estructurado y solución de problemas.
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="avanzado.html" class="btn btn-primary" aria-label="Solicitar soporte técnico avanzado">
+                            Solicitar servicio
+                        </a>
+                    </div>
+                </article>
+            </div>
+            <div class="col">
+                <article class="card h-100 card-hover" aria-label="Reparación de dispositivos">
+                    <img src="img/ReparacionDispositivos.webp" class="card-img-top img-fluid" alt="Reparación de dispositivos" loading="lazy" decoding="async">
+                    <div class="card-body">
+                        <h3 class="card-title h5">
+                            <i class="bi bi-phone me-2 text-primary" aria-hidden="true"></i>
+                            Reparación de Dispositivos
+                        </h3>
+                        <p class="card-text text-muted">
+                            Cambio de pantallas, baterías, teclados y diagnóstico de hardware para celulares y laptops.
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="#contacto-form" class="btn btn-primary" aria-label="Consultar reparación de dispositivos">
+                            Consultar
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section id="contacto-form" class="my-5" aria-labelledby="titulo-contacto">
+        <h2 id="titulo-contacto" class="section-title">
+            <i class="bi bi-envelope-fill me-2" aria-hidden="true"></i>Contáctanos
+        </h2>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <form id="formContacto1" novalidate aria-label="Formulario de contacto">
+
+                            <div class="mb-3">
+                                <label for="motivo1" class="form-label fw-semibold">
+                                    Motivo <span class="text-danger" aria-hidden="true">*</span>
+                                </label>
+                                <select class="form-select" id="motivo1" name="motivo" required aria-required="true">
+                                    <option value="">— Selecciona un motivo —</option>
+                                    <option value="compra">Consulta sobre compra</option>
+                                    <option value="reparacion">Solicitud de reparación</option>
+                                    <option value="garantia">Garantía / devolución</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                                <div class="invalid-feedback">Por favor selecciona un motivo.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="nombre1" class="form-label fw-semibold">
+                                    Nombre completo <span class="text-danger" aria-hidden="true">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="nombre1" name="nombre"
+                                    placeholder="Ej: Juan Pérez" required aria-required="true"
+                                    autocomplete="name">
+                                <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="telefono1" class="form-label fw-semibold">
+                                    Teléfono <span class="text-danger" aria-hidden="true">*</span>
+                                </label>
+                                <input type="tel" class="form-control" id="telefono1" name="telefono"
+                                    placeholder="Ej: 999 888 777" required aria-required="true"
+                                    autocomplete="tel" pattern="[0-9\s\-\+]{7,15}">
+                                <div class="invalid-feedback">Ingresa un número de teléfono válido.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="correo1" class="form-label fw-semibold">
+                                    Correo electrónico <span class="text-danger" aria-hidden="true">*</span>
+                                </label>
+                                <input type="email" class="form-control" id="correo1" name="correo"
+                                    placeholder="ejemplo@correo.com" required aria-required="true"
+                                    autocomplete="email">
+                                <div class="invalid-feedback">Ingresa un correo electrónico válido.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="mensaje1" class="form-label fw-semibold">
+                                    Mensaje <span class="text-danger" aria-hidden="true">*</span>
+                                </label>
+                                <textarea class="form-control" id="mensaje1" name="mensaje"
+                                    rows="4" placeholder="¿En qué podemos ayudarte?"
+                                    required aria-required="true" minlength="10"></textarea>
+                                <div class="invalid-feedback">El mensaje debe tener al menos 10 caracteres.</div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 btn-lg">
+                                <i class="bi bi-send-fill me-2" aria-hidden="true"></i>Enviar mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMACIÓN DE CONTACTO -->
+    <section id="contacto" class="my-5" aria-labelledby="titulo-info-contacto">
+        <h2 id="titulo-info-contacto" class="section-title">
+            <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>Información de Contacto
+        </h2>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            <div class="col">
+                <div class="d-flex align-items-center gap-3 p-3 bg-white rounded shadow-sm">
+                    <i class="bi bi-envelope-fill text-primary fs-4" aria-hidden="true"></i>
+                    <div>
+                        <p class="mb-0 fw-semibold">Email</p>
+                        <a href="mailto:contacto@tecnofix.com" class="text-muted small">contacto@tecnofix.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center gap-3 p-3 bg-white rounded shadow-sm">
+                    <i class="bi bi-telephone-fill text-primary fs-4" aria-hidden="true"></i>
+                    <div>
+                        <p class="mb-0 fw-semibold">Teléfono</p>
+                        <a href="tel:+51999999999" class="text-muted small">+51 999 999 999</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center gap-3 p-3 bg-white rounded shadow-sm">
+                    <i class="bi bi-geo-alt-fill text-primary fs-4" aria-hidden="true"></i>
+                    <div>
+                        <p class="mb-0 fw-semibold">Dirección</p>
+                        <span class="text-muted small">Jr. Comercio 456, Lima, Perú</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer" role="contentinfo">
+    <div class="container-fluid px-4">
+        <div class="row align-items-center py-3">
+            <div class="col-12 col-md-6 text-center text-md-start mb-2 mb-md-0">
+                <span class="fw-bold">
+                    <i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>TecnoFix
+                </span>
+                <span class="text-muted ms-2">&copy; 2026 Los Chabales S.A.</span>
+            </div>
+            <div class="col-12 col-md-6 text-center text-md-end">
+                <a href="#" class="text-muted me-3 small" aria-label="Política de privacidad">Privacidad</a>
+                <a href="#" class="text-muted small" aria-label="Términos y condiciones">Términos</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════════ PANEL CARRITO ═══════════ -->
+<aside id="cart-panel" role="complementary" aria-label="Panel del carrito de compras" aria-hidden="true">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">
+            <i class="bi bi-cart3 me-2" aria-hidden="true"></i>Carrito
+        </h2>
+        <button class="btn btn-sm btn-outline-secondary" onclick="toggleCart()" aria-label="Cerrar carrito">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div id="cart-items" role="list" aria-live="polite" aria-label="Artículos en el carrito"></div>
+</aside>
+
+<!-- ═══════════ CONTENEDOR DE NOTIFICACIONES ═══════════ -->
+<div id="toast-container" aria-live="polite" aria-atomic="true" role="status"></div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Script propio -->
+<script src="js/script.js"></script>
+
+<!-- ═══════════ MODAL LOGIN ═══════════ -->
+<div class="modal fade" id="modalLogin" tabindex="-1"
+    aria-labelledby="modalLoginLabel" aria-hidden="true"
+    role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header" style="background:#142b5c;">
+                <h2 class="modal-title h5 text-white" id="modalLoginLabel">
+                    <i class="bi bi-person-circle me-2" aria-hidden="true"></i>
+                    Iniciar sesión
+                </h2>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Cerrar modal"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                <form id="formLogin" novalidate aria-label="Formulario de inicio de sesión">
+
+                    <div class="mb-3">
+                        <label for="loginNombre" class="form-label fw-semibold">
+                            Nombre <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="loginNombre"
+                            name="nombre" placeholder="Ej: Juan Pérez"
+                            required aria-required="true" autocomplete="name">
+                        <div class="invalid-feedback">Ingresa tu nombre.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="loginCorreo" class="form-label fw-semibold">
+                            Correo electrónico <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        <input type="email" class="form-control" id="loginCorreo"
+                            name="correo" placeholder="ejemplo@correo.com"
+                            required aria-required="true" autocomplete="email">
+                        <div class="invalid-feedback">Ingresa un correo válido.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>
+                        Ingresar
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════ MODAL ADMINISTRACIÓN PRODUCTOS ═══════════ -->
+<div class="modal fade" id="modalAdminProducts" tabindex="-1"
+    aria-labelledby="modalAdminLabel" aria-hidden="true"
+    role="dialog">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header" style="background:#142b5c;">
+                <h2 class="modal-title h5 text-white" id="modalAdminLabel">
+                    <i class="bi bi-tools me-2" aria-hidden="true"></i>
+                    Gestión de Productos
+                </h2>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Cerrar modal"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                
+                <!-- Formulario para agregar/editar producto -->
+                <form id="formProducto" class="mb-5" novalidate aria-label="Formulario de producto">
+                    <h3 class="h6 mb-3 fw-bold">Agregar o Editar Producto</h3>
+                    
+                    <!-- ID oculto para cuando se edita -->
+                    <input type="hidden" id="productoId" value="">
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="productoNombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="productoNombre" 
+                                placeholder="Ej: iPhone 14" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="productoPrecio" class="form-label">Precio (S/.)</label>
+                            <input type="number" class="form-control" id="productoPrecio" 
+                                placeholder="3999" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="productoCategoria" class="form-label">Categoría</label>
+                            <input type="text" class="form-control" id="productoCategoria" 
+                                placeholder="Ej: Smartphones" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="productoImagen" class="form-label">URL Imagen</label>
+                            <input type="text" class="form-control" id="productoImagen" 
+                                placeholder="img/celular.webp">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="productoDescripcion" class="form-label">Descripción</label>
+                        <textarea class="form-control" id="productoDescripcion" 
+                            rows="2" placeholder="Detalles del producto"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="productoUrl" class="form-label">URL Página</label>
+                        <input type="text" class="form-control" id="productoUrl" 
+                            placeholder="celulares.html">
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100" id="submitBtn">
+                        <i class="bi bi-plus-circle me-2" aria-hidden="true"></i>Agregar Producto
+                    </button>
+                </form>
+
+                <hr>
+
+                <!-- Lista de productos existentes -->
+                <h3 class="h6 mb-3 fw-bold">Productos Existentes</h3>
+                <div id="admin-product-list" class="list-group" role="list">
+                    <!-- Se cargará dinámicamente -->
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
